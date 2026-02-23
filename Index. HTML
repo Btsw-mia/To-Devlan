@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Devlan 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffc0cb, #ffe4e1, #fff0f5);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 50px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    animation: float 4s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 3em;
+    color: #ff5e94;
+    animation: heartbeat 1.5s infinite;
+}
+
+p {
+    font-size: 1.3em;
+    color: #555;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff8fab;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff5e94;
+}
+
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    25% {transform: scale(1.1);}
+    50% {transform: scale(1);}
+    75% {transform: scale(1.1);}
+}
+
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: rise 6s linear infinite;
+}
+
+@keyframes rise {
+    0% {transform: translateY(100vh) scale(0); opacity: 1;}
+    100% {transform: translateY(-10vh) scale(1.5); opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+    <h1>Good Morning, Devlan ❤️</h1>
+    <p id="msg">Waking up thinking of you makes my heart smile 💌 You’re my sunshine every day 🌸</p>
+    <button onclick="showLove()">Tap for your love note 💌</button>
+</div>
+
+<script>
+function showLove(){
+    document.getElementById("msg").style.opacity = "1";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
